@@ -107,18 +107,18 @@ namespace UnityEngine.XR.Templates.AR
             set => m_StepList = value;
         }
 
-        //[Tooltip("Object Spawner used to detect whether the spawning goal has been achieved.")]
-        //[SerializeField]
-        //ObjectSpawner m_ObjectSpawner;
+        [Tooltip("Object Spawner used to detect whether the spawning goal has been achieved.")]
+        [SerializeField]
+        ObjectSpawner m_ObjectSpawner;
 
-        ///// <summary>
-        ///// Object Spawner used to detect whether the spawning goal has been achieved.
-        ///// </summary>
-        //public ObjectSpawner objectSpawner
-        //{
-        //    get => m_ObjectSpawner;
-        //    set => m_ObjectSpawner = value;
-        //}
+        /// <summary>
+        /// Object Spawner used to detect whether the spawning goal has been achieved.
+        /// </summary>
+        public ObjectSpawner objectSpawner
+        {
+            get => m_ObjectSpawner;
+            set => m_ObjectSpawner = value;
+        }
 
         [Tooltip("The greeting prompt Game Object to show when onboarding begins.")]
         [SerializeField]
@@ -146,31 +146,31 @@ namespace UnityEngine.XR.Templates.AR
             set => m_OptionsButton = value;
         }
 
-        //[Tooltip("The Create Button to enable once the greeting prompt is dismissed.")]
-        //[SerializeField]
-        //GameObject m_CreateButton;
+        [Tooltip("The Create Button to enable once the greeting prompt is dismissed.")]
+        [SerializeField]
+        GameObject m_CreateButton;
 
-        ///// <summary>
-        ///// The Create Button to enable once the greeting prompt is dismissed.
-        ///// </summary>
-        //public GameObject createButton
-        //{
-        //    get => m_CreateButton;
-        //    set => m_CreateButton = value;
-        //}
+        /// <summary>
+        /// The Create Button to enable once the greeting prompt is dismissed.
+        /// </summary>
+        public GameObject createButton
+        {
+            get => m_CreateButton;
+            set => m_CreateButton = value;
+        }
 
-        //[Tooltip("The AR Template Menu Manager object to enable once the greeting prompt is dismissed.")]
-        //[SerializeField]
-        //ARTemplateMenuManager m_MenuManager;
+        [Tooltip("The AR Template Menu Manager object to enable once the greeting prompt is dismissed.")]
+        [SerializeField]
+        ARTemplateMenuManager m_MenuManager;
 
-        ///// <summary>
-        ///// The AR Template Menu Manager object to enable once the greeting prompt is dismissed.
-        ///// </summary>
-        //public ARTemplateMenuManager menuManager
-        //{
-        //    get => m_MenuManager;
-        //    set => m_MenuManager = value;
-        //}
+        /// <summary>
+        /// The AR Template Menu Manager object to enable once the greeting prompt is dismissed.
+        /// </summary>
+        public ARTemplateMenuManager menuManager
+        {
+            get => m_MenuManager;
+            set => m_MenuManager = value;
+        }
 
         const int k_NumberOfSurfacesTappedToCompleteGoal = 1;
 
@@ -196,7 +196,7 @@ namespace UnityEngine.XR.Templates.AR
         void CompleteGoal()
         {
             if (m_CurrentGoal.CurrentGoal == OnboardingGoals.TapSurface)
-                //m_ObjectSpawner.objectSpawned -= OnObjectSpawned;
+                m_ObjectSpawner.objectSpawned -= OnObjectSpawned;
 
             m_CurrentGoal.Completed = true;
             m_CurrentGoalIndex++;
@@ -233,7 +233,7 @@ namespace UnityEngine.XR.Templates.AR
             else if (m_CurrentGoal.CurrentGoal == OnboardingGoals.TapSurface)
             {
                 m_SurfacesTapped = 0;
-                //m_ObjectSpawner.objectSpawned += OnObjectSpawned;
+                m_ObjectSpawner.objectSpawned += OnObjectSpawned;
             }
         }
 
@@ -296,10 +296,10 @@ namespace UnityEngine.XR.Templates.AR
             var scaleHintsGoal = new Goal(OnboardingGoals.Scale);
             var rotateHintsGoal = new Goal(OnboardingGoals.Hints);
 
-            //m_OnboardingGoals.Enqueue(tapSurfaceGoal);
-            //m_OnboardingGoals.Enqueue(translateHintsGoal);
-            //m_OnboardingGoals.Enqueue(scaleHintsGoal);
-            //m_OnboardingGoals.Enqueue(rotateHintsGoal);
+            m_OnboardingGoals.Enqueue(tapSurfaceGoal);
+            m_OnboardingGoals.Enqueue(translateHintsGoal);
+            m_OnboardingGoals.Enqueue(scaleHintsGoal);
+            m_OnboardingGoals.Enqueue(rotateHintsGoal);
 
             m_CurrentGoal = m_OnboardingGoals.Dequeue();
             m_AllGoalsFinished = false;
@@ -307,8 +307,8 @@ namespace UnityEngine.XR.Templates.AR
 
             m_GreetingPrompt.SetActive(false);
             m_OptionsButton.SetActive(true);
-            //m_CreateButton.SetActive(true);
-            //m_MenuManager.enabled = true;
+            m_CreateButton.SetActive(true);
+            m_MenuManager.enabled = true;
 
             for (int i = startingStep; i < m_StepList.Count; i++)
             {
