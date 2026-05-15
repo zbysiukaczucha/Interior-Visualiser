@@ -320,6 +320,7 @@ namespace UnityEngine.XR.Templates.AR
         /// <param name="objectIndex">The index in the array of the object to spawn with the ObjectSpawner</param>
         public void SetObjectToSpawn(int objectIndex)
         {
+            print("Object index chosen: " + objectIndex);
             if (m_ObjectSpawner == null)
             {
                 Debug.LogWarning("Object Spawner not configured correctly: no ObjectSpawner set.");
