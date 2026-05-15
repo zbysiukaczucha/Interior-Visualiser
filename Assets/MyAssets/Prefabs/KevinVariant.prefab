@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 613292779795284151, guid: e8eb835c35b628548aa02c4226f37149, type: 3}
       propertyPath: m_Name
-      value: Kevin
+      value: KevinVariant
       objectReference: {fileID: 0}
     - target: {fileID: 3900644259840735266, guid: e8eb835c35b628548aa02c4226f37149, type: 3}
       propertyPath: m_LocalPosition.x
